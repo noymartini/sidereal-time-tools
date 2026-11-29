@@ -48,3 +48,10 @@ passing it in.  Aware datetimes are converted to UTC internally.
 Longitudes must be between -180 and 180 degrees.  Values outside that range
 raise `ValueError` rather than being wrapped, because a longitude of 200
 degrees almost always indicates a sign or unit mistake.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
